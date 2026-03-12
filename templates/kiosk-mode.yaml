@@ -1,0 +1,58 @@
+# e-cosine hass theme — Kiosk Mode Configuration
+# Add this to your Lovelace raw configuration (root level, not inside views)
+# Requires: kiosk-mode (via HACS)
+#
+# Documentation: https://github.com/NemesisRE/kiosk-mode
+
+kiosk_mode:
+  # ── Hide header + sidebar globally ────────────────────────────────────────
+  # Useful for a clean fullscreen experience on iPad
+  hide_header: false        # Set true to hide the top header bar
+  hide_sidebar: false       # Set true to hide the left sidebar
+  hide_overflow: false      # Set true to hide the header overflow menu
+  hide_menubutton: false    # Set true to hide the hamburger menu
+
+  # ── iPad / tablet specific config ─────────────────────────────────────────
+  # Only applies kiosk mode on iPad (detected by user agent)
+  # Leave other devices with the full HA UI
+  user_agent:
+    - "iPad"                # Matches any iPad Safari/WebKit UA string
+
+    # Apply these settings only on iPad:
+    hide_header: true
+    hide_sidebar: true
+    hide_overflow: true
+    hide_menubutton: true
+
+  # ── Specific user kiosk mode (optional) ───────────────────────────────────
+  # You can also lock down specific HA user accounts to kiosk mode
+  # Useful if you create a dedicated "kiosk" user for the iPad
+  #
+  # user:
+  #   - kiosk
+  #
+  # hide_header: true
+  # hide_sidebar: true
+
+# ─────────────────────────────────────────────────────────────────────────────
+# iPad Setup Guide
+# ─────────────────────────────────────────────────────────────────────────────
+#
+# Option A — HA Companion App (recommended)
+# 1. Install "Home Assistant" from the App Store
+# 2. Connect to your HA instance (local or via Cloudflare Tunnel)
+# 3. In the app: Settings → Companion App → set "Default Dashboard" to your view
+# 4. Enable iOS Guided Access:
+#    Settings → Accessibility → Guided Access → On
+#    Triple-click the side/home button to lock the iPad to the app
+#
+# Option B — Safari web app (no App Store needed)
+# 1. Open Safari → navigate to your HA URL
+# 2. Share → "Add to Home Screen" → give it a name
+# 3. Open from home screen (it launches fullscreen without Safari chrome)
+# 4. Enable Guided Access to lock it
+#
+# With kiosk-mode installed and the config above:
+# - Header and sidebar are hidden → looks like a native dashboard app
+# - Guided Access prevents switching apps or changing settings
+# ─────────────────────────────────────────────────────────────────────────────

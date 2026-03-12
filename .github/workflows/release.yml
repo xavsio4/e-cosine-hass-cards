@@ -1,0 +1,40 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  release:
+    name: Create GitHub Release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Get version from tag
+        id: version
+        run: echo "VERSION=${GITHUB_REF#refs/tags/}" >> $GITHUB_OUTPUT
+
+      - name: Update version in JS files
+        run: |
+          sed -i "s/const VERSION = \".*\"/const VERSION = \"${{ steps.version.outputs.VERSION }}\"/" dist/api-card.js
+          sed -i "s/const VERSION = \".*\"/const VERSION = \"${{ steps.version.outputs.VERSION }}\"/" dist/mqtt-card.js
+
+      - name: Update hacs.json version
+        run: |
+          jq '.version = "${{ steps.version.outputs.VERSION }}"' hacs.json > tmp.json && mv tmp.json hacs.json
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: ${{ steps.version.outputs.VERSION }}
+          generate_release_notes: true
+          files: |
+            dist/api-card.js
+            dist/mqtt-card.js
+            dist/e-cosine-cards.js
